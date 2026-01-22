@@ -1,0 +1,160 @@
+/* ====== HEADER STYLES ====== */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.admin-header-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--electric-blue) 0%, var(--emerald-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.admin-btn {
+    background: rgba(0, 217, 255, 0.1);
+    border: 1px solid var(--border-color);
+    color: var(--electric-blue);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.admin-btn:hover {
+    background: rgba(0, 217, 255, 0.2);
+    border-color: var(--electric-blue);
+}
+
+.admin-btn-logout {
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    color: #FF6B6B;
+}
+
+.admin-btn-logout:hover {
+    background: rgba(255, 107, 107, 0.2);
+}
+
+/* Hamburger Menu Icon */
+.hamburger-icon {
+    display: none;
+}
+
+.hamburger-icon span {
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: all 0.3s ease;
+}
+
+/* Desktop: Hide hamburger toggle, show normal layout */
+.admin-sidebar-toggle {
+    display: none;
+}
+
+/* Mobile Header Styles */
+@media (max-width: 768px) {
+    .admin-header {
+        flex-direction: row;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+    }
+
+    .admin-sidebar-toggle {
+        display: flex;
+        position: relative;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        background: rgba(109, 40, 217, 0.1);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--electric-blue);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        z-index: 100;
+    }
+
+    .hamburger-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 24px;
+        height: 24px;
+        justify-content: center;
+    }
+
+    .admin-header-title {
+        font-size: 20px;
+        flex: 1;
+    }
+
+    .admin-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header {
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+    }
+
+    .admin-header-title {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .admin-actions {
+        gap: 8px;
+    }
+
+    .admin-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .admin-sidebar-toggle {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 360px) {
+    .admin-header-title {
+        font-size: 16px;
+    }
+
+    .admin-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}

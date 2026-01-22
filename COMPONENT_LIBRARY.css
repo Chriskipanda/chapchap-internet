@@ -1,0 +1,464 @@
+/* ============================================
+   ChapChap Admin Dashboard - Component Library
+   Reusable CSS Components & Utility Classes
+   ============================================ */
+
+:root {
+    /* ===== COLORS ===== */
+    --charcoal: #0F1419;
+    --charcoal-light: #1A1F2E;
+    --charcoal-lighter: #252C3C;
+    --electric-blue: #00D9FF;
+    --electric-blue-dark: #0099CC;
+    --electric-blue-light: #33E5FF;
+    --emerald-green: #00E5A0;
+    --emerald-green-dark: #00B87D;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B0B8C1;
+    --text-tertiary: #7A8390;
+    --border-color: rgba(0, 217, 255, 0.1);
+    --success: #00E5A0;
+    --warning: #FFB800;
+    --danger: #FF6B6B;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* ===== SPACING ===== */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 40px;
+
+    /* ===== TYPOGRAPHY ===== */
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-size-xs: 12px;
+    --font-size-sm: 13px;
+    --font-size-base: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 18px;
+    --font-size-2xl: 24px;
+    --font-size-3xl: 32px;
+
+    /* ===== BORDER RADIUS ===== */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 20px;
+
+    /* ===== SHADOWS ===== */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 20px 40px rgba(0, 217, 255, 0.1);
+    --shadow-glow: 0 20px 40px rgba(0, 217, 255, 0.15);
+
+    /* ===== TRANSITIONS ===== */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.6s ease;
+}
+
+/* ============================================
+   REUSABLE COMPONENT CLASSES
+   ============================================ */
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+}
+
+.glass-card:hover {
+    border-color: var(--electric-blue);
+    background: rgba(0, 217, 255, 0.08);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-4px);
+}
+
+.glass-card.elevated {
+    box-shadow: 0 10px 30px rgba(0, 217, 255, 0.15);
+}
+
+/* ===== GLASS CARD WITH GLOW ===== */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ===== BUTTON VARIANTS ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    min-height: 40px;
+    white-space: nowrap;
+}
+
+/* Primary Button */
+.btn-primary {
+    background: linear-gradient(135deg, var(--electric-blue) 0%, var(--electric-blue-light) 100%);
+    color: var(--charcoal);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 217, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 217, 255, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: rgba(0, 217, 255, 0.1);
+    border: 1px solid var(--border-color);
+    color: var(--electric-blue);
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 217, 255, 0.2);
+    border-color: var(--electric-blue);
+}
+
+/* Success Button */
+.btn-success {
+    background: rgba(0, 229, 160, 0.1);
+    border: 1px solid rgba(0, 229, 160, 0.3);
+    color: var(--emerald-green);
+}
+
+.btn-success:hover {
+    background: rgba(0, 229, 160, 0.2);
+    border-color: var(--emerald-green);
+}
+
+/* Danger Button */
+.btn-danger {
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: rgba(255, 107, 107, 0.2);
+    border-color: var(--danger);
+}
+
+/* ===== BADGE VARIANTS ===== */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-success {
+    background: rgba(0, 229, 160, 0.2);
+    color: var(--emerald-green);
+    border: 1px solid rgba(0, 229, 160, 0.3);
+}
+
+.badge-warning {
+    background: rgba(255, 184, 0, 0.2);
+    color: var(--warning);
+    border: 1px solid rgba(255, 184, 0, 0.3);
+}
+
+.badge-danger {
+    background: rgba(255, 107, 107, 0.2);
+    color: var(--danger);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.badge-info {
+    background: rgba(0, 217, 255, 0.2);
+    color: var(--electric-blue);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+}
+
+/* ===== INPUT FIELD ===== */
+.input-field {
+    background: rgba(0, 217, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    transition: all var(--transition-base);
+}
+
+.input-field::placeholder {
+    color: var(--text-tertiary);
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--electric-blue);
+    background: rgba(0, 217, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+}
+
+/* ===== METRIC DISPLAY ===== */
+.metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.metric-label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-value {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-subtext {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* ===== TREND INDICATOR ===== */
+.trend-positive {
+    color: var(--emerald-green);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.trend-positive::before {
+    content: '↑';
+}
+
+.trend-negative {
+    color: var(--danger);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.trend-negative::before {
+    content: '↓';
+}
+
+/* ===== AVATAR ===== */
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: var(--font-size-xs);
+    background: linear-gradient(135deg, var(--electric-blue) 0%, var(--emerald-green) 100%);
+    color: var(--charcoal);
+}
+
+.avatar.lg {
+    width: 48px;
+    height: 48px;
+    font-size: var(--font-size-base);
+}
+
+.avatar.sm {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+}
+
+/* ===== PULSE ANIMATION ===== */
+.pulse {
+    animation: pulse-animation 2s ease-in-out infinite;
+}
+
+@keyframes pulse-animation {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+/* ===== FADE IN ANIMATION ===== */
+.fade-in {
+    animation: fade-in-animation 0.6s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fade-in-animation {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stagger delays */
+.fade-in-1 { animation-delay: 0.1s; }
+.fade-in-2 { animation-delay: 0.2s; }
+.fade-in-3 { animation-delay: 0.3s; }
+.fade-in-4 { animation-delay: 0.4s; }
+
+/* ===== TEXT UTILITIES ===== */
+.text-gradient {
+    background: linear-gradient(135deg, var(--electric-blue) 0%, var(--emerald-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+.text-blue { color: var(--electric-blue); }
+.text-green { color: var(--emerald-green); }
+.text-danger { color: var(--danger); }
+
+/* ===== SPACING UTILITIES ===== */
+.gap-xs { gap: var(--spacing-xs); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+.gap-xl { gap: var(--spacing-xl); }
+
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.p-xl { padding: var(--spacing-xl); }
+
+.m-sm { margin: var(--spacing-sm); }
+.m-md { margin: var(--spacing-md); }
+.m-lg { margin: var(--spacing-lg); }
+.m-xl { margin: var(--spacing-xl); }
+
+/* ===== FLEXBOX UTILITIES ===== */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-center { align-items: center; justify-content: center; }
+.flex-between { justify-content: space-between; }
+.flex-around { justify-content: space-around; }
+
+/* ===== GRID UTILITIES ===== */
+.grid { display: grid; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ===== SCROLL STYLING ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 217, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 217, 255, 0.5);
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .hide-desktop { display: none !important; }
+}
+
+@media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hide-tablet { display: none !important; }
+    .show-mobile { display: block !important; }
+}
+
+/* ============================================
+   USAGE EXAMPLES
+   ============================================ */
+
+/* Example: Create a card
+   <div class="glass-card fade-in-1">
+       <div class="metric">
+           <span class="metric-label">Total Users</span>
+           <div class="metric-value">2,458</div>
+           <span class="trend-positive">12% increase</span>
+       </div>
+   </div>
+*/
+
+/* Example: Create a button group
+   <div class="flex gap-md">
+       <button class="btn btn-primary">Save</button>
+       <button class="btn btn-secondary">Cancel</button>
+       <button class="btn btn-danger">Delete</button>
+   </div>
+*/
+
+/* Example: Create a status table row
+   <tr>
+       <td>
+           <div class="flex gap-md">
+               <div class="avatar">JD</div>
+               <div>
+                   <div class="text-primary">John Doe</div>
+                   <div class="text-tertiary">john@example.com</div>
+               </div>
+           </div>
+       </td>
+       <td><span class="text-blue text-gradient">TZS 45,000</span></td>
+       <td><span class="badge badge-success">Completed</span></td>
+   </tr>
+*/
